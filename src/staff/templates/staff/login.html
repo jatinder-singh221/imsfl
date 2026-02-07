@@ -1,0 +1,11 @@
+{% extends "login.html" %}
+
+{% block title %}
+IMSFL | | Login
+{% endblock %}
+
+{% block id %}Staff{% endblock %}
+
+{% block reset %}
+<a href="{% url 'staff:reset-password' %}">Forget Password?</a>
+{% endblock %}

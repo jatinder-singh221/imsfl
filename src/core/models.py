@@ -173,6 +173,7 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     email = models.EmailField(
         _("Email address"),
+        unique=True,
         null=True,
         blank=False
     )

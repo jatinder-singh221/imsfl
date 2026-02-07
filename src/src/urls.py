@@ -1,8 +1,11 @@
 from django.conf import settings
 from django.conf.urls.static import static
+from django.urls import path, include
 
 
-urlpatterns = []
+urlpatterns = [
+    path('', include('user.urls', namespace='user'))
+]
 
 
 if settings.DEBUG:
