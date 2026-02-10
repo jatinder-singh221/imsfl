@@ -20,6 +20,9 @@ AUTH_USER_MODEL = 'core.User'
 DEFAULT_HOST = 'www'
 ROOT_URLCONF = 'src.urls'
 ROOT_HOSTCONF = 'src.hosts'
+PARENT_HOST = 'imsfl.local:8000'
+SESSION_COOKIE_DOMAIN = "imsfl.local"
+CSRF_COOKIE_DOMAIN = "imsfl.local"
 
 
 # Application definition
