@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 from decouple import config
+from django_hosts.resolvers import reverse_lazy
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -21,8 +22,13 @@ DEFAULT_HOST = 'www'
 ROOT_URLCONF = 'src.urls'
 ROOT_HOSTCONF = 'src.hosts'
 PARENT_HOST = 'imsfl.local:8000'
-SESSION_COOKIE_DOMAIN = "imsfl.local"
-CSRF_COOKIE_DOMAIN = "imsfl.local"
+SESSION_COOKIE_DOMAIN = ".imsfl.local"
+CSRF_COOKIE_DOMAIN = ".imsfl.local"
+SESSION_COOKIE_SECURE = False
+LOGIN_URL = reverse_lazy('user:login', host='www')
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
 
 
 # Application definition

@@ -4,7 +4,7 @@ from django.urls import path, include
 
 
 urlpatterns = [
-    path('', include('user.urls', namespace='user'))
+    # path('', include('user.urls', namespace='user'))
 ]
 
 

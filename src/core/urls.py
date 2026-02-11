@@ -2,8 +2,13 @@ from django.contrib.auth.views import (
     PasswordResetView,  PasswordResetDoneView,
     PasswordResetConfirmView, PasswordResetCompleteView,
 )
+
 from django.urls import path
 from django.urls import reverse_lazy
+
+from core.views import (
+    ProfieView
+)
 
 app_name = 'core'
 
@@ -37,4 +42,9 @@ urlpatterns = [
             template_name='core/reset-password-done.html'
         ),
         name='reset-password-complete'),
+    path(
+        'profile/',
+        ProfieView.as_view(),
+        name='profile'
+    )
 ]

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load context_processors %}
+{% block title %}
+    Profile | {{user.first_name}} {{user.last_name}}
+{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column min-vh-100 container my-4">
+        <h1 class="text-dark">My profie</h1>
+        <div class="mt-4 d-flex flex-column gap-2">
+            <div>
+                <div>
+                    <img src="{{object.photo.url}} alt="">
+                </div>
+            </div>
+            {{object.photo.url}}
+            <div>
+                <label for="first_name" class="form-label">First Name:</label>
+                <input type="text" id='first_name' class="form-control" readonly value="{{object.first_name}}">
+            </div>
+            <div>
+                <label for="middle_name" class="form-label">Middle Name:</label>
+                <input type="text" id='middle_name' class="form-control" readonly value="{{object.middle_name |default:''}}">
+            </div>
+            <div>
+                <label for="last_name" class="form-label">Last Name:</label>
+                <input type="text" id='last_name' class="form-control" readonly value="{{object.last_name}}">
+            </div>
+            <div>
+                <label for="dob" class="form-label">Date of birth :</label>
+                <input type="text" id='dob' class="form-control" readonly value="{{object.date_of_birth}}">
+            </div>
+            <div>
+                <label for="gender" class="form-label">Gender :</label>
+                <input type="text" id='gender' class="form-control" readonly value="{{object.get_gender_display}}">
+            </div>
+            <div>
+                <label for="marital_status" class="form-label">Matital Status :</label>
+                <input type="text" id='marital_status' class="form-control" readonly value="{{object.get_marital_status_display}}">
+            </div>
+            <div>
+                <label for="nationality" class="form-label">Nationality :</label>
+                <input type="text" id='nationality' class="form-control" readonly value="{{object.get_nationality_display}}">
+            </div>
+            <div>
+                <label for="email" class="form-label">Email address :</label>
+                <input type="text" id='email' class="form-control" readonly value="{{object.email}}">
+            </div>
+            <div>
+                <label for="phone" class="form-label">Phone number :</label>
+                <input type="text" id='phone' class="form-control" readonly value="{{object.phone}}">
+            </div>
+            <div>
+                <label for="alternative_phone" class="form-label">Alternative phone number :</label>
+                <input type="text" id='alternative_phone' class="form-control" readonly value="{{object.alternative_phone}}">
+            </div>
+            <div>
+                <label for="premanent_address" class="form-label">Premanent address :</label>
+                <input type="text" id='premanent_address' class="form-control" readonly value="{{object.premanent_address}}">
+            </div>
+            <div>
+                <label for="temporary_address" class="form-label">Temporary address :</label>
+                <input type="text" id='temporary_address' class="form-control" readonly value="{{object.temporary_address| default:''}}">
+            </div>
+            <div>
+                <label for="aadhar_number" class="form-label">Aadhar number :</label>
+                <input type="text" id='aadhar_number' class="form-control" readonly value="{{object.aadhar_number}}">
+            </div>
+            <div>
+                <label for="pan_number" class="form-label">Pan number :</label>
+                <input type="text" id='pan_number' class="form-control" readonly value="{{object.pan_number}}">
+            </div>
+            <div>
+                <label for="kyc_status" class="form-label">KYC status :</label>
+                <input type="text" id='kyc_status' class="form-control" readonly value="{{object.get_kyc_status_display}}">
+            </div>
+        </div>
+
+
+
+        <!-- <form method="post" ">
+            {% csrf_token %}
+                {% for field in form %}
+                    <div class=" pb-4">
+                        {% render_label field "form-label" %}
+                        {{ field|add_class:"form-control" }}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary btn-lg w-100">
+                update
+            </button>
+        </form> -->
+    </div>
+{% endblock %}
